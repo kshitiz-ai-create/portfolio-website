@@ -1,0 +1,36 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EE7FF"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="600" cy="-100" r="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EE7FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#6EE7FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="1080" cy="80" r="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="120" cy="560" r="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0a0f"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="630" fill="url(#glow3)"/>
+
+  <!-- mark -->
+  <g transform="translate(120, 250)">
+    <rect width="96" height="96" rx="24" fill="#121218" stroke="url(#accent)" stroke-opacity="0.4"/>
+    <path d="M33 24V72M33 48L66 24M33 48L66 72" stroke="url(#accent)" stroke-width="6.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- text -->
+  <text x="248" y="300" font-family="Geist, Inter, system-ui, sans-serif" font-size="40" font-weight="500" fill="#A6A6B8" letter-spacing="0.5">Kshitiz Khandelwal</text>
+  <text x="246" y="372" font-family="Geist, Inter, system-ui, sans-serif" font-size="72" font-weight="700" fill="url(#accent)" letter-spacing="-1.5">AI Automation Specialist</text>
+  <text x="248" y="430" font-family="Geist, Inter, system-ui, sans-serif" font-size="28" font-weight="400" fill="#71717a">Production AI systems that eliminate repetitive work.</text>
+</svg>

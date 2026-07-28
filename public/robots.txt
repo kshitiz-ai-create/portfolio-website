@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://kshitiz-automation.com
+
+# Sitemaps
+Sitemap: https://kshitiz-automation.com/sitemap.xml
