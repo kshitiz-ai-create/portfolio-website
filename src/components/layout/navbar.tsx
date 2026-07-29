@@ -38,7 +38,9 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled ? "glass border-b" : "bg-transparent border-b border-transparent"
+          scrolled
+            ? "border-b border-white/10 bg-[#111218]/95 backdrop-blur-xl shadow-[0_12px_35px_-18px_rgba(0,0,0,0.9)]"
+            : "bg-transparent border-b border-transparent"
         )}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -92,7 +94,7 @@ export function Navbar() {
 
         {/* Mobile panel */}
         {menuOpen && (
-          <div className="md:hidden glass border-t px-6 pb-6 pt-2">
+          <div className="md:hidden border-t border-white/10 bg-[#111218]/98 backdrop-blur-xl px-6 pb-6 pt-2 shadow-2xl">
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
