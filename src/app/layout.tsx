@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Providers } from "@/components/providers";
-import { MouseGlow } from "@/components/primitives/mouse-glow";
+import { Preloader } from "@/components/layout/preloader";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s — Kshitiz Khandelwal",
   },
   description:
-    "I build AI systems that eliminate repetitive work, automate business operations, and help companies scale faster through intelligent workflows. Production automation across sales, legal, voice, and CRM.",
+    "Kshitiz Khandelwal designs and builds AI automation systems for sales, legal, voice, CRM and content work — taking repetitive tasks off your team.",
   keywords: [
     "AI automation",
     "workflow automation",
@@ -54,14 +56,14 @@ export const metadata: Metadata = {
     siteName: "Kshitiz Khandelwal — AI Automation Specialist",
     title: "Kshitiz Khandelwal — AI Automation Specialist",
     description:
-      "AI systems that eliminate repetitive work and help companies scale faster.",
+      "AI systems that take repetitive work off your team — sales, legal, voice, CRM and content automation.",
     images: [{ url: "/og.svg", width: 1200, height: 630, alt: "Kshitiz Khandelwal — AI Automation Specialist" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kshitiz Khandelwal — AI Automation Specialist",
     description:
-      "AI systems that eliminate repetitive work and help companies scale faster.",
+      "AI systems that take repetitive work off your team — sales, legal, voice, CRM and content automation.",
     images: ["/og.svg"],
   },
   icons: { icon: "/icon.svg" },
@@ -69,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
+  themeColor: "#07090c",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,15 +82,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geist.variable} ${geistMono.variable} antialiased`}
+      className={`${instrumentSerif.variable} ${geist.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-screen font-sans">
         <Providers>
           <SmoothScroll />
-          <MouseGlow />
-          <div className="grain" />
-          <div className="page-bg" aria-hidden />
+          <Preloader />
+          <div className="page-bg" aria-hidden>
+            <div className="page-bg__aurora" />
+            <div className="page-bg__grid" />
+          </div>
+          <div className="grain" aria-hidden />
           {children}
         </Providers>
       </body>

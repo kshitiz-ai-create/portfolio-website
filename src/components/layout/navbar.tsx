@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/primitives/button";
-import { Magnetic } from "@/components/primitives/magnetic";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
+import { LocalTime } from "@/components/primitives/local-time";
 
 const NAV_LINKS = [
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#projects" },
   { label: "Process", href: "#process" },
   { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
@@ -25,97 +25,91 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu with Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const solid = scrolled || menuOpen;
+
   return (
     <>
-      {/* Skip to content */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-2xl focus:bg-foreground focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-background"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-background"
       >
         Skip to content
       </a>
 
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-white/10 bg-[#111218]/95 backdrop-blur-xl shadow-[0_12px_35px_-18px_rgba(0,0,0,0.9)]"
-            : "bg-transparent border-b border-transparent"
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+          solid ? "border-border bg-background/80 backdrop-blur-xl" : "border-transparent bg-transparent"
         )}
       >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          {/* Wordmark */}
-          <a
-            href="#top"
-            className="font-heading text-base font-semibold tracking-tight text-foreground hover:text-accent transition-colors"
-          >
-            Kshitiz<span className="text-muted font-normal"> Khandelwal</span>
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6"
+        >
+          <a href="#top" className="text-[1.05rem] font-semibold tracking-tight text-foreground">
+            Kshitiz <span className="serif text-[1.15rem] font-normal text-accent-soft">Khandelwal</span>
           </a>
 
-          {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors duration-300"
-                >
+                <a href={link.href} className="text-sm text-muted transition-colors hover:text-foreground">
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
-            <Magnetic strength={12}>
-              <Button
-                href={`mailto:${profile.email}?subject=AI%20Automation%20Discovery%20Call`}
-                variant="secondary"
-                size="sm"
-                external
-              >
-                Book a call
-              </Button>
-            </Magnetic>
+          <div className="hidden items-center gap-5 md:flex">
+            <p className="label hidden items-center gap-2 xl:flex">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-result opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-result" />
+              </span>
+              Jaipur <LocalTime />
+            </p>
+            <Button href={profile.contact.primaryCta.href} variant="primary" size="sm">
+              Book a call
+            </Button>
           </div>
 
-          {/* Mobile toggle */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="md:hidden inline-flex items-center justify-center rounded-xl p-2 text-muted hover:text-foreground hover:bg-white/[0.04] transition-colors"
+            className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:text-foreground md:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
 
-        {/* Mobile panel */}
         {menuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#111218]/98 backdrop-blur-xl px-6 pb-6 pt-2 shadow-2xl">
-            <ul className="flex flex-col gap-1">
+          <div id="mobile-menu" className="border-t border-border bg-background px-5 pt-2 pb-6 md:hidden">
+            <ul className="flex flex-col">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block font-mono text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors duration-300 py-3"
+                    className="block border-b border-border py-3.5 text-base text-foreground"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
-                <Button
-                  href={`mailto:${profile.email}?subject=AI%20Automation%20Discovery%20Call`}
-                  variant="secondary"
-                  size="md"
-                  className="w-full"
-                  external
-                >
-                  Book a call
+              <li className="pt-5">
+                <Button href={profile.contact.primaryCta.href} variant="primary" size="md" className="w-full">
+                  Book a discovery call
                 </Button>
               </li>
             </ul>

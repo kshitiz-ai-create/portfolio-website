@@ -1,51 +1,46 @@
-import { Reveal } from "./reveal";
 import { cn } from "@/lib/utils";
+import { SplitReveal } from "./split-reveal";
 
+/**
+ * Section label + h2 (masked line reveal) + optional intro.
+ * Server component; only the reveal wrapper is client-side.
+ * Wrap a phrase in <em> inside `title` to set it in the italic serif.
+ */
 export function SectionHeading({
-  kicker,
+  index,
+  label,
   title,
   description,
-  align = "left",
+  id,
   className,
 }: {
-  kicker: string;
+  index: string;
+  label: string;
   title: React.ReactNode;
   description?: string;
-  align?: "left" | "center";
+  /** id for the h2, so the section can use aria-labelledby */
+  id?: string;
   className?: string;
 }) {
   return (
-    <Reveal
-      className={cn(
-        "max-w-2xl",
-        align === "center" && "mx-auto text-center",
-        className
-      )}
-    >
-      <div
-        className={cn(
-          "inline-flex items-center gap-2.5",
-          align === "center" && "justify-center"
-        )}
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-        <p className="font-mono text-xs tracking-[0.22em] uppercase text-muted-2">
-          {kicker}
-        </p>
-      </div>
-      <h2 className="mt-5 text-[2rem] leading-[1.1] font-semibold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
-        {title}
-      </h2>
-      {description && (
-        <p
-          className={cn(
-            "mt-5 text-base text-muted leading-relaxed sm:text-lg",
-            align === "center" && "mx-auto"
-          )}
+    <div className={cn("max-w-3xl", className)}>
+      <p className="label flex items-center gap-3">
+        <span className="text-accent">({index})</span>
+        <span>{label}</span>
+      </p>
+      <SplitReveal>
+        <h2
+          id={id}
+          className="mt-6 text-[2.4rem] leading-[1.02] font-semibold text-foreground sm:text-5xl md:text-[3.75rem]"
         >
+          {title}
+        </h2>
+      </SplitReveal>
+      {description && (
+        <p className="reveal mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       )}
-    </Reveal>
+    </div>
   );
 }

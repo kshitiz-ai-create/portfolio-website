@@ -1,58 +1,45 @@
-import { Mail, ExternalLink } from "lucide-react";
 import { profile } from "@/data/profile";
+import { LocalTime } from "@/components/primitives/local-time";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border bg-background py-14 overflow-hidden">
-      {/* Gradient accent line */}
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent/60 to-transparent"
-        aria-hidden
-      />
-      {/* Soft vector glow */}
-      <div
-        className="pointer-events-none absolute -bottom-24 left-1/2 h-40 w-96 -translate-x-1/2 rounded-full bg-accent-2/10 blur-[90px]"
-        aria-hidden
-      />
-
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
-        {/* Wordmark */}
-        <a
-          href="#top"
-          className="font-heading text-base font-semibold tracking-tight text-foreground"
-        >
-          Kshitiz<span className="text-muted font-normal"> Khandelwal</span>
-        </a>
-
-        {/* Contact links */}
-        <div className="flex items-center gap-5">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
-            aria-label="Send email"
-          >
-            <Mail size={14} />
-            <span className="hidden sm:inline">Email</span>
-          </a>
-
-          <a
-            href={profile.linkedin.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
-            aria-label="LinkedIn profile"
-          >
-            <ExternalLink size={14} />
-            <span className="hidden sm:inline">LinkedIn</span>
-          </a>
-
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted transition-colors hover:text-accent"
-          >
-            <span>&uarr;</span> Top
-          </a>
+    <footer className="overflow-hidden border-t border-border pt-14 pb-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="label">
+            {profile.role} · {profile.location} · <LocalTime />
+          </p>
+          <ul className="flex items-center gap-6 text-sm text-muted">
+            <li>
+              <a href={`mailto:${profile.email}`} className="transition-colors hover:text-foreground">
+                Email
+              </a>
+            </li>
+            <li>
+              <a
+                href={profile.linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href="#top" className="transition-colors hover:text-foreground">
+                Back to top
+              </a>
+            </li>
+          </ul>
         </div>
+
+        {/* Oversized wordmark */}
+        <p
+          className="mt-14 text-[clamp(3rem,13vw,12rem)] leading-[0.85] font-semibold tracking-[-0.05em] whitespace-nowrap text-transparent select-none [-webkit-text-stroke:1px_rgba(214,232,245,0.14)]"
+          aria-hidden
+        >
+          Kshitiz <span className="serif tracking-[-0.02em]">Khandelwal</span>
+        </p>
       </div>
     </footer>
   );

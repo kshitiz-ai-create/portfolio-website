@@ -3,19 +3,22 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { BusinessImpact } from "@/components/sections/business-impact";
-import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { Projects } from "@/components/sections/projects";
 import { Process } from "@/components/sections/process";
 import { Stack } from "@/components/sections/stack";
 import { Contact } from "@/components/sections/contact";
+import { Marquee } from "@/components/sections/marquee";
+import { Jobs } from "@/components/sections/jobs";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: `${profile.name} — AI Automation Consultancy`,
+  name: `${profile.name} — AI Automation`,
   description:
-    "AI automation systems that eliminate repetitive work and help companies scale faster.",
+    "AI automation systems for sales, legal, voice, CRM and content work that take repetitive tasks off a team.",
   email: profile.email,
   areaServed: "Worldwide",
+  sameAs: [profile.linkedin.href],
   knowsAbout: [
     "AI automation",
     "Workflow automation",
@@ -29,6 +32,12 @@ const jsonLd = {
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.role,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Jaipur",
+      addressRegion: "Rajasthan",
+      addressCountry: "IN",
+    },
   },
 };
 
@@ -37,13 +46,17 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\u003c"),
+        }}
       />
       <Navbar />
       <main id="main">
         <Hero />
+        <Marquee />
         <BusinessImpact />
-        <FeaturedProjects />
+        <Jobs />
+        <Projects />
         <Process />
         <Stack />
         <Contact />

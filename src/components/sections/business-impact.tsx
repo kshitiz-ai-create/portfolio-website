@@ -1,46 +1,37 @@
-"use client";
-
 import { profile } from "@/data/profile";
-import { SectionHeading } from "@/components/primitives/section-heading";
-import {
-  RevealStagger,
-  fadeUp,
-} from "@/components/primitives/reveal";
-import { AnimatedCounter } from "@/components/primitives/animated-counter";
-import { motion } from "framer-motion";
+import { Scramble } from "@/components/primitives/scramble";
 
+/** Proof strip under the hero: each number "decodes" in and names its project. */
 export function BusinessImpact() {
   return (
-    <section className="relative py-24 sm:py-32 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading
-          kicker="// Business impact"
-          title="Measurable outcomes, not vanity metrics."
-          description="Every system I ship is judged by one thing: the hours and revenue it returns to the business."
-        />
+    <section id="results" aria-labelledby="results-title" className="pt-24 pb-4 sm:pt-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="results-title" className="text-2xl font-semibold text-foreground sm:text-4xl">
+            Results from <em>deployed</em> systems
+          </h2>
+          <p className="label">Figures as reported per project · “~” means about</p>
+        </div>
 
-        <RevealStagger className="mt-16">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-px overflow-hidden rounded-card border border-border bg-border/40">
-            {profile.metrics.map((m) => (
-              <motion.div
-                key={m.label}
-                variants={fadeUp}
-                className="group relative bg-background p-7 sm:p-8 transition-colors hover:bg-card"
-              >
-                <div className="text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight tabular-nums text-gradient">
-                  <AnimatedCounter value={m.value} suffix={m.suffix} />
-                </div>
-                <div className="mt-4 text-sm font-medium text-foreground leading-snug">
-                  {m.label}
-                </div>
-                <div className="mt-1.5 text-xs text-muted-2 leading-relaxed">
-                  {m.sub}
-                </div>
-                <div className="mt-5 h-px w-8 bg-accent/40 transition-all duration-300 group-hover:w-16" />
-              </motion.div>
-            ))}
-          </div>
-        </RevealStagger>
+        <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {profile.metrics.map((m) => (
+            <div key={m.label} className="panel clip-reveal overflow-hidden p-7 sm:p-8">
+              <span className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-result/10 blur-3xl" aria-hidden />
+              <dt className="sr-only">{m.source}</dt>
+              <dd className="relative">
+                <Scramble
+                  text={m.value}
+                  className="glow-result block font-heading text-5xl font-semibold tracking-[-0.045em] text-result tabular-nums sm:text-[3.5rem]"
+                />
+                <span className="mt-4 block text-[0.95rem] leading-snug text-foreground/90">{m.label}</span>
+                <span className="label mt-6 flex items-center gap-2 border-t border-border pt-4" aria-hidden>
+                  <span className="h-1 w-1 rounded-full bg-accent" />
+                  {m.source}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
